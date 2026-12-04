@@ -1,0 +1,21 @@
+name: Unzip project
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [ -f ArKeyboard.zip ] || exit 0
+          unzip -q ArKeyboard.zip -x "ArKeyboard/.git/*" "ArKeyboard/.github/*"
+          cp -r ArKeyboard/. .
+          rm -rf ArKeyboard ArKeyboard.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Extract project from zip"
+          git push
