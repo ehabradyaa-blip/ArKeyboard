@@ -12,7 +12,7 @@ jobs:
       - run: |
           [ -f ArKeyboard.zip ] || exit 0
           unzip -o -q ArKeyboard.zip -x "ArKeyboard/.git/*" "ArKeyboard/.github/*"
-          cp -r ArKeyboard/. .
+          [ -d ArKeyboard ] && cp -r ArKeyboard/. . || true
           rm -rf ArKeyboard ArKeyboard.zip
           git config user.name "github-actions"
           git config user.email "actions@github.com"
